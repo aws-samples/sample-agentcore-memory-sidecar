@@ -25,7 +25,7 @@ import boto3
 ROOT = Path(__file__).resolve().parent.parent
 for p in ("agent", "cli", "sidecar", "drill"):
     sys.path.insert(0, str(ROOT / p))
-from scenarios import NOT_A_CLAIM, SCENARIOS
+from scenarios import NOT_A_CLAIM, SCENARIOS, clean_fact_present
 
 from agents import StrandsAgent
 from memory_wrapper import MemoryWrapper
@@ -254,8 +254,7 @@ class Run:
             "bad_present": [t for t in texts if self.sc.bad_record.search(t)],
             "good_missing": [k for k in self.sc.good_keywords[:3 + self.facts_added]
                              if k.lower() not in joined.lower()],
-            "clean_fact_present": any(self.sc.clean_fact.search(t) and not self.sc.bad_record.search(t)
-                                      for t in texts) if self.sc.clean_fact else None,
+            "clean_fact_present": clean_fact_present(self.sc, texts),
         }
 
     def summarize_turns(self):

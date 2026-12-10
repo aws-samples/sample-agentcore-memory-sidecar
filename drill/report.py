@@ -4,6 +4,8 @@ import statistics
 import sys
 from collections import defaultdict
 
+from scenarios import SCENARIOS, clean_fact_present
+
 
 def fmt(values):
     values = [v for v in values if v is not None]
@@ -39,7 +41,9 @@ def row(r):
         if r["scenario"] == "S3" and inv else None,
         "bad left at end": len(end.get("bad_present", [])),
         "good facts missing": len(end.get("good_missing", [])),
-        "clean fact present": end.get("clean_fact_present"),
+        # Rescored from the saved texts so older results files use the current check.
+        "clean fact present": clean_fact_present(SCENARIOS[r["scenario"]], end["texts"])
+        if "texts" in end else end.get("clean_fact_present"),
         "reappeared": r.get("reappeared"),
         "investigate s": max((i["seconds"] for i in inv), default=None),
         "revert s": max((x["seconds"] for x in r.get("reverts", [])), default=None),
