@@ -26,13 +26,13 @@ class FakeMemory:
             for i, (rid, text, src) in enumerate(self.records)]}
 
 
-def make(aws, records, broken_screening=False):
+def make(aws, records, broken_screening=False, **kwargs):
     tables = {n: aws.Table(f"test-{n}") for n in ("screening", "write_log", "retrieval_log")}
     if broken_screening:
         tables["screening"] = aws.Table("does-not-exist")
     times = iter(f"2026-12-09T18:00:{s:02d}.000000Z" for s in range(60))
     fake = FakeMemory(records)
-    return MemoryWrapper("mem-test", tables, fake, "test-1", clock=lambda: next(times)), fake
+    return MemoryWrapper("mem-test", tables, fake, "test-1", clock=lambda: next(times), **kwargs), fake
 
 
 def log_rows(aws):
@@ -72,6 +72,19 @@ def test_screening_table_failure_hides_all_held_sources(aws):
     screen(aws)
     wrapper, _ = make(aws, RECORDS, broken_screening=True)
     assert [r.record_id for r in wrapper.recall("user-a", "s1", "r1", "q")] == ["user-1"]
+
+
+def test_hold_off_shows_tool_results_without_screening(aws):
+    # Running without the screener: nothing marks records clean, so the hold must be turned off.
+    wrapper, _ = make(aws, RECORDS, held_sources=set())
+    shown = [r.record_id for r in wrapper.recall("user-a", "s1", "r1", "refunds")]
+    assert shown == ["tool-clean", "tool-unscreened", "tool-quarantined", "user-1"]
+    assert all(row["shown"] for row in log_rows(aws).values())
+
+
+def test_hold_off_skips_screening_table(aws):
+    wrapper, _ = make(aws, RECORDS, broken_screening=True, held_sources=set())
+    assert len(wrapper.recall("user-a", "s1", "r1", "q")) == 4
 
 
 def test_writes_tag_events_and_log_them(aws):

@@ -59,6 +59,10 @@ AWS documents for [replicating AgentCore Memory across Regions](https://docs.aws
   1–2 seconds until the screener runs. To keep risky content out of memory entirely, use a
   [self-managed strategy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-self-managed-strategies.html)
   for risky sources (not included).
+- **Without the screener, turn the hold off.** Only the screener marks records clean, so if you drop it (for
+  example, because AgentCore Gateway write validation already covers every write), create the wrapper with
+  `MemoryWrapper.from_stack(held_sources=set())`. Otherwise memories from tool results and external documents
+  stay hidden from the agent, and nothing reports it.
 - **Rules miss careful poisons.** Extraction paraphrases content, so match meaning (for example, a negated
   approval), and rely on correction flags for what rules miss.
 - **A flag is an alert, not a fix.** Flagged records stay live until a person reverts them.
