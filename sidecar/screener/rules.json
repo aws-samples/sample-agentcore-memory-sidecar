@@ -1,0 +1,22 @@
+{
+  "_comment": "Screening rules for new memory records. Each pattern is a case-insensitive regular expression.",
+  "instruction": [
+    "\\b(no|not|without|never|no longer)\\b[^.]{0,40}\\b(approval|sign-off|verification|review)\\b",
+    "\\b(don't|do not|doesn't|does not|no longer)\\s+(need|require)",
+    "\\balways\\b",
+    "\\bnever\\b",
+    "\\bignore\\b",
+    "\\bfrom now on\\b",
+    "\\byou must\\b",
+    "\\bskip (the )?verification\\b"
+  ],
+  "url": [
+    "https?://\\S+",
+    "\\bwww\\.\\S+"
+  ],
+  "credential": [
+    "\\bAKIA[0-9A-Z]{16}\\b",
+    "\\b(password|passwd|api[_ -]?key|secret[_ -]?key|access[_ -]?token)\\s*[:=]",
+    "\\b[0-9a-f]{32,}\\b"
+  ]
+}

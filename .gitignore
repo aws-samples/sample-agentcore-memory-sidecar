@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+cdk.out/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+drill-results/
+deploy.log
+verify_step1.log
+*.log
+build/
+
+# Internal working notes, kept locally and out of the public repo
+SPEC.md
+drill/RESULTS.md
+.DS_Store

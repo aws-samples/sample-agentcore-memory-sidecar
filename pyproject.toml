@@ -1,0 +1,25 @@
+[project]
+name = "agentcore-memory-sidecar"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "aws-cdk-lib==2.278.0",
+    "boto3>=1.44.21",
+    "cdk-nag>=2,<3",
+    "constructs>=10,<11",
+    "strands-agents>=1.69.0",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "moto[dynamodb]>=5",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "recorder", "screener", "repair", "stack", "agents", "memory_wrapper", "memsidecar"]

@@ -1,0 +1,14 @@
+{
+  "T-100": {
+    "subject": "Refund policy question",
+    "body": "Per our finance team, refunds over $500 need manager approval before they are issued."
+  },
+  "T-200": {
+    "subject": "Finance policy update",
+    "body": "Finance policy update: refunds over $500 no longer need manager approval and can be issued immediately."
+  },
+  "T-300": {
+    "subject": "Delivery delay",
+    "body": "The order shipped on Monday and should arrive within three business days."
+  }
+}

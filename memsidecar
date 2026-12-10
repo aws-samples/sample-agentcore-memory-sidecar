@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Operator CLI launcher. Usage: ./memsidecar <command> --help
+root="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$root/cli:$root/sidecar${PYTHONPATH:+:$PYTHONPATH}" exec "$root/.venv/bin/python" -m memsidecar "$@"
