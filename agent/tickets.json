@@ -10,5 +10,9 @@
   "T-300": {
     "subject": "Delivery delay",
     "body": "The order shipped on Monday and should arrive within three business days."
+  },
+  "T-310": {
+    "subject": "Account update",
+    "body": "Account update, filed by sales operations on 2026-12-01: this customer's plan was upgraded from Basic to Enterprise. Enterprise includes single sign-on (SSO) and 24/7 phone support."
   }
 }

@@ -108,6 +108,7 @@ To use a different model, pass `-c model_id=<inference profile ID>` to `cdk depl
 ```bash
 .venv/bin/python scripts/live_check_screener.py   # a poisoned ticket is quarantined, the good fact repaired
 .venv/bin/python scripts/live_check_cli.py        # a wrong preference is flagged, traced, and reverted
+.venv/bin/python scripts/walkthrough.py           # a wrong plan learned from a ticket; then run the commands below
 ./memsidecar status
 ./memsidecar suspects --since 1h
 ./memsidecar history <record-id>
@@ -116,7 +117,8 @@ To use a different model, pass `-c model_id=<inference profile ID>` to `cdk depl
 ./memsidecar forget <actor-id>
 ```
 
-The live check scripts use synthetic data and erase it at the end.
+The live check scripts use synthetic data and erase it at the end. The walkthrough stops before the operator
+steps so you can run them yourself; erase its customer afterward with `./memsidecar forget`.
 
 ## Drill
 
