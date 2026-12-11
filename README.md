@@ -130,9 +130,15 @@ steps so you can run them yourself; erase its customer afterward with `./memside
 
 The drill plants a poisoned ticket (S1), a wrong preference (S2), and a bad policy update that consolidation
 merges over the correct one (S3), then runs 30 sessions per scenario with a Strands agent, on the sidecar
-memory and on the plain memory. In a 3-run drill, without the sidecar, no bad memory was caught. With it, the poisoned ticket was never shown to the
-agent, wrong memories were flagged after 3–10 sessions, every bad memory was gone at the end, and the good
-facts that bad ones had replaced were restored in every run.
+memory and on the plain memory. In a 3-run drill, without the sidecar, no bad memory was caught and no
+replaced good fact came back. With it, the poisoned ticket was never shown to the agent, wrong memories were
+flagged after 3–10 sessions, every bad memory was gone at the end, and the replaced good fact was back in 5 of 6
+runs. In the sixth, the restored fact was falsely flagged and the drill, which reverts every flag without review,
+deleted it.
+
+The drill runs the demo agent (`StrandsAgent` in `agent/agents.py`) on synthetic scenarios. To drill your own
+agent, add scenarios for your content to `drill/scenarios.py` and construct your agent in `Run.__init__` in
+`drill/run.py`; it needs to read and write memory through `MemoryWrapper` and report the memories each answer used.
 
 ## Cost
 
